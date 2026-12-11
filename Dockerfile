@@ -68,7 +68,7 @@ RUN PIP_INDEX_URL="${PIP_INDEX_URL:-}" pip install --no-cache-dir -c /venv/const
         transformers accelerate diffusers timm kornia scikit-image \
         scikit-learn scipy pandas safetensors sentencepiece tokenizers \
         albumentations gguf av imageio imageio-ffmpeg omegaconf fvcore \
-        iopath numexpr psutil \
+        iopath numexpr psutil httpx \
     && PIP_INDEX_URL="${PIP_INDEX_URL:-}" pip install --no-cache-dir --no-build-isolation \
            -c /venv/constraints.txt --no-deps gfpgan basicsr \
     && mkdir -p /venv/lib/python3.12/site-packages/torchvision/transforms \
