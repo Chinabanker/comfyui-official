@@ -75,6 +75,11 @@ RUN PIP_INDEX_URL="${PIP_INDEX_URL:-}" pip install --no-cache-dir -c /venv/const
     && printf 'from torchvision.transforms.functional import rgb_to_grayscale\n' \
         > /venv/lib/python3.12/site-packages/torchvision/transforms/functional_tensor.py
 
+# Impact-Pack needs antlr4-python3-runtime 4.9.x (hydra-core 1.3.5 chain via
+# sam2); without it: "IMPORT FAILED: No module named 'antlr4'". Previously a
+# manual --user stopgap lost on every container recreate — baked in instead.
+RUN PIP_INDEX_URL="${PIP_INDEX_URL:-}" pip install --no-cache-dir --no-deps 'antlr4-python3-runtime~=4.9.3'
+
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
